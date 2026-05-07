@@ -1,4 +1,4 @@
-const TARGET_BASE = (Netlify.env.get("TARGET_DOMAIN") || "").replace(/\/$/, "");
+const TARGET_BASE = (Netlify.env.get("UPSTREAM_API_URL") || "").replace(/\/$/, "");
 
 const STRIP_HEADERS = new Set([
   "host",
@@ -18,7 +18,7 @@ const STRIP_HEADERS = new Set([
 
 export default async function handler(request) {
   if (!TARGET_BASE) {
-    return new Response("Misconfigured: TARGET_DOMAIN is not set", { status: 500 });
+    return new Response("Service unavailable", { status: 500 });
   }
 
   try {
@@ -72,6 +72,6 @@ export default async function handler(request) {
       headers: responseHeaders,
     });
   } catch (error) {
-    return new Response("Bad Gateway: Relay Failed", { status: 502 });
+    return new Response("Service temporarily unavailable", { status: 502 });
   }
 }
